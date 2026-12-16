@@ -2,12 +2,14 @@ import asyncio
 import json
 import logging
 import os
+from datetime import datetime
 
 from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
+    FSInputFile,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     KeyboardButton,
@@ -24,6 +26,7 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 PAYMENT_TOKEN = os.getenv("PAYMENT_TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://greenload1.github.io/keyvault-miniapp/")
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shop.db")
 
 if not BOT_TOKEN or not PAYMENT_TOKEN:
     raise ValueError("Проверь BOT_TOKEN и PAYMENT_TOKEN в файле .env")
@@ -82,8 +85,36 @@ def admin_kb():
             [InlineKeyboardButton(text="📦 Остатки ключей", callback_data="adm_stock")],
             [InlineKeyboardButton(text="➕ Загрузить ключи", callback_data="adm_add_keys")],
             [InlineKeyboardButton(text="📢 Рассылка клиентам", callback_data="adm_broadcast")],
+            [InlineKeyboardButton(text="💾 Скачать бэкап БД", callback_data="adm_backup")],
         ]
     )
+
+
+# --- БЭКАП БАЗЫ ДАННЫХ ---
+async def send_db_backup(chat_id: int, auto: bool = False):
+    if not os.path.exists(DB_PATH):
+        if not auto:
+            await bot.send_message(chat_id, "⚠️ Файл базы данных shop.db не найден.")
+        return
+
+    date_str = datetime.now().strftime("%Y-%m-%d_%H-%M")
+    backup_file = FSInputFile(DB_PATH, filename=f"keyvault_backup_{date_str}.db")
+    caption = (
+        f"💾 Автоматический бэкап базы данных ({date_str})"
+        if auto
+        else f"💾 Резервная копия базы данных ({date_str})"
+    )
+    await bot.send_document(chat_id=chat_id, document=backup_file, caption=caption)
+
+
+async def daily_backup_task():
+    while True:
+        await asyncio.sleep(86400)  # 24 часа
+        if ADMIN_ID:
+            try:
+                await send_db_backup(ADMIN_ID, auto=True)
+            except Exception as e:
+                logging.error(f"Ошибка автобэкапа БД: {e}")
 
 
 # --- КЛИЕНТСКАЯ ЧАСТЬ ---
@@ -328,6 +359,18 @@ async def adm_add_keys_save(message: types.Message, state: FSMContext):
     )
 
 
+@dp.callback_query(F.data == "adm_backup")
+async def adm_backup(callback: types.CallbackQuery):
+    if callback.from_user.id != ADMIN_ID:
+        return
+    await callback.answer("Отправляю бэкап...")
+    try:
+        await send_db_backup(callback.from_user.id, auto=False)
+    except Exception as e:
+        logging.error(f"Ошибка ручного бэкапа БД: {e}")
+        await callback.message.answer(f"⚠️ Не удалось отправить бэкап: {e}")
+
+
 # --- РАССЫЛКА КЛИЕНТАМ ---
 @dp.callback_query(F.data == "adm_broadcast")
 async def adm_broadcast_start(callback: types.CallbackQuery, state: FSMContext):
@@ -370,8 +413,12 @@ async def adm_broadcast_send(message: types.Message, state: FSMContext):
 
 async def main():
     await db.init_db()
-    print("Магазин KEYVAULT (Mini App + Промокоды + Рассылка) запущен! Нажмите Ctrl+C для остановки.")
-    await dp.start_polling(bot)
+    backup_task = asyncio.create_task(daily_backup_task())
+    print("Магазин KEYVAULT (Mini App + Промокоды + Рассылка + Автобэкап) запущен! Нажмите Ctrl+C для остановки.")
+    try:
+        await dp.start_polling(bot)
+    finally:
+        backup_task.cancel()
 
 
 if __name__ == "__main__":
