@@ -13,137 +13,31 @@
       --text: #f3f5f9;
       --muted: #94a0b8;
       --accent: #6c5ce7;
-      --accent-hover: #7d6ff0;
       --green: #00d285;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; -webkit-tap-highlight-color: transparent; }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.8px; }
     .brand span { color: var(--accent); }
-    .badge-live {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--green);
-      background: rgba(0, 210, 133, 0.12);
-      border: 1px solid rgba(0, 210, 133, 0.3);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--card-border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .cat-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .badge-live { font-size: 11px; font-weight: 600; color: var(--green); background: rgba(0,210,133,0.12); border: 1px solid rgba(0,210,133,0.3); padding: 4px 9px; border-radius: 999px; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .cat-btn { background: var(--card); color: var(--muted); border: 1px solid var(--card-border); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .card-top { display: flex; flex-direction: column; gap: 6px; }
     .icon-row { display: flex; justify-content: space-between; align-items: center; }
     .icon { font-size: 26px; }
-    .tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: #c7befc;
-      background: rgba(108, 92, 231, 0.2);
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
+    .tag { font-size: 10px; font-weight: 700; color: #c7befc; background: rgba(108,92,231,0.2); padding: 3px 7px; border-radius: 6px; }
     .title { font-size: 14px; font-weight: 700; line-height: 1.25; }
     .desc { font-size: 12px; color: var(--muted); line-height: 1.3; }
     .price { font-size: 16px; font-weight: 800; color: #fff; margin-top: 2px; }
-
-    .add-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qty-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #222838;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .qty-btn {
-      width: 34px;
-      height: 34px;
-      background: transparent;
-      color: #fff;
-      border: none;
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .add-btn { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .qty-box { display: flex; align-items: center; justify-content: space-between; background: #222838; border-radius: 10px; }
+    .qty-btn { width: 34px; height: 34px; background: transparent; color: #fff; border: none; font-size: 18px; font-weight: 700; cursor: pointer; }
     .qty-val { font-size: 14px; font-weight: 700; }
-
-    .checkout-bar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(108, 92, 231, 0.45);
-      cursor: pointer;
-    }
+    .checkout-bar { position: fixed; left: 14px; right: 14px; bottom: 14px; background: var(--accent); color: #fff; border: none; border-radius: 14px; padding: 14px 18px; font-size: 15px; font-weight: 700; display: none; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(108,92,231,0.45); cursor: pointer; }
   </style>
 </head>
 <body>
@@ -161,12 +55,6 @@
   </button>
 
   <script>
-    const tg = window.Telegram ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
     const PRODUCTS = [
       { id: "spotify_1m", cat: "Подписки", icon: "🎧", tag: "Хит", title: "Spotify Premium", desc: "Индивидуальная, 1 мес", price: 390 },
       { id: "netflix_1m", cat: "Подписки", icon: "🎬", tag: "4K UHD", title: "Netflix Premium", desc: "Доступ на 1 месяц", price: 690 },
@@ -179,10 +67,10 @@
     const CATEGORIES = ["Все", "Подписки", "Игры"];
     let activeCat = "Все";
     const cart = {};
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 
     function renderCats() {
-      const box = document.getElementById("cats");
-      box.innerHTML = CATEGORIES.map(c =>
+      document.getElementById("cats").innerHTML = CATEGORIES.map(c =>
         `<button class="cat-btn ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
       ).join("");
     }
@@ -194,10 +82,8 @@
     }
 
     function renderGrid() {
-      const box = document.getElementById("grid");
       const list = activeCat === "Все" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
-
-      box.innerHTML = list.map(p => {
+      document.getElementById("grid").innerHTML = list.map(p => {
         const qty = cart[p.id] || 0;
         const controls = qty === 0
           ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">В корзину</button>`
@@ -206,21 +92,16 @@
                <span class="qty-val">${qty}</span>
                <button class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button>
              </div>`;
-
         return `
           <div class="card">
             <div class="card-top">
-              <div class="icon-row">
-                <span class="icon">${p.icon}</span>
-                <span class="tag">${p.tag}</span>
-              </div>
+              <div class="icon-row"><span class="icon">${p.icon}</span><span class="tag">${p.tag}</span></div>
               <div class="title">${p.title}</div>
               <div class="desc">${p.desc}</div>
-              <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
+              <div class="price">${p.price} ₽</div>
             </div>
             ${controls}
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
@@ -247,8 +128,30 @@
 
     function updateCheckoutButton() {
       const { total } = getCartSummary();
-      const fallback = document.getElementById("fallbackBtn");
-      const fallbackTotal = document.getElementById("fallbackTotal");
+      const btn = document.getElementById("fallbackBtn");
+      document.getElementById("fallbackTotal").textContent = total + " ₽";
+      btn.style.display = total > 0 ? "flex" : "none";
+    }
 
-      if (tg && tg.initData) {
-        fallback.style.display = "none";
+    function checkout() {
+      const summary = getCartSummary();
+      if (!summary.items.length) return;
+      if (tg) {
+        tg.sendData(JSON.stringify(summary));
+      } else {
+        alert("Заказ: " + JSON.stringify(summary));
+      }
+    }
+
+    renderCats();
+    renderGrid();
+
+    try {
+      if (tg) {
+        tg.ready();
+        tg.expand();
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
