@@ -14,17 +14,38 @@
       --muted: #94a0b8;
       --accent: #6c5ce7;
       --green: #00d285;
+      --red: #ff6b6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 104px; -webkit-tap-highlight-color: transparent; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.8px; }
     .brand span { color: var(--accent); }
     .badge-live { font-size: 11px; font-weight: 600; color: var(--green); background: rgba(0,210,133,0.12); border: 1px solid rgba(0,210,133,0.3); padding: 4px 9px; border-radius: 999px; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+
+    .search-box { margin-bottom: 12px; }
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--muted); }
+
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
     .cat-btn { background: var(--card); color: var(--muted); border: 1px solid var(--card-border); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .empty-state { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 32px 12px; font-size: 14px; }
+
     .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .card-top { display: flex; flex-direction: column; gap: 6px; }
     .icon-row { display: flex; justify-content: space-between; align-items: center; }
@@ -33,11 +54,66 @@
     .title { font-size: 14px; font-weight: 700; line-height: 1.25; }
     .desc { font-size: 12px; color: var(--muted); line-height: 1.3; }
     .price { font-size: 16px; font-weight: 800; color: #fff; margin-top: 2px; }
+
     .add-btn { width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .qty-box { display: flex; align-items: center; justify-content: space-between; background: #222838; border-radius: 10px; }
     .qty-btn { width: 34px; height: 34px; background: transparent; color: #fff; border: none; font-size: 18px; font-weight: 700; cursor: pointer; }
     .qty-val { font-size: 14px; font-weight: 700; }
-    .checkout-bar { position: fixed; left: 14px; right: 14px; bottom: 14px; background: var(--accent); color: #fff; border: none; border-radius: 14px; padding: 14px 18px; font-size: 15px; font-weight: 700; display: none; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(108,92,231,0.45); cursor: pointer; }
+
+    .promo-card {
+      display: none;
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .promo-row { display: flex; gap: 8px; }
+    .promo-input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .promo-input:focus { border-color: var(--accent); }
+    .promo-btn {
+      background: #222838;
+      color: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .promo-msg { font-size: 12px; margin-top: 8px; }
+    .promo-msg.ok { color: var(--green); }
+    .promo-msg.err { color: var(--red); }
+
+    .checkout-bar {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(108,92,231,0.45);
+      cursor: pointer;
+    }
+    .old-price { text-decoration: line-through; opacity: 0.7; font-size: 13px; margin-right: 6px; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -46,8 +122,20 @@
     <div class="badge-live">⚡ Автовыдача 24/7</div>
   </div>
 
+  <div class="search-box">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Поиск: Spotify, Steam, ChatGPT..." oninput="onSearch(this.value)" />
+  </div>
+
   <div class="cats" id="cats"></div>
   <div class="grid" id="grid"></div>
+
+  <div class="promo-card" id="promoCard">
+    <div class="promo-row">
+      <input type="text" id="promoInput" class="promo-input" placeholder="Промокод (например, KEY10)" />
+      <button class="promo-btn" onclick="applyPromo()">Применить</button>
+    </div>
+    <div class="promo-msg" id="promoMsg"></div>
+  </div>
 
   <button class="checkout-bar" id="fallbackBtn" onclick="checkout()">
     <span>Оформить заказ</span>
@@ -64,8 +152,15 @@
       { id: "psplus_1m", cat: "Игры", icon: "🕹️", tag: "Extra", title: "PS Plus Extra", desc: "Подписка, 1 месяц", price: 1490 }
     ];
 
+    const PROMOS = {
+      "KEY10": 10,
+      "VIP20": 20
+    };
+
     const CATEGORIES = ["Все", "Подписки", "Игры"];
     let activeCat = "Все";
+    let searchQuery = "";
+    let activePromo = null;
     const cart = {};
     const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 
@@ -81,9 +176,27 @@
       renderGrid();
     }
 
+    function onSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderGrid();
+    }
+
     function renderGrid() {
-      const list = activeCat === "Все" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
-      document.getElementById("grid").innerHTML = list.map(p => {
+      const list = PRODUCTS.filter(p => {
+        const matchCat = activeCat === "Все" || p.cat === activeCat;
+        const matchSearch = !searchQuery ||
+          p.title.toLowerCase().includes(searchQuery) ||
+          p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">Ничего не найдено по запросу «${searchQuery}»</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
         const qty = cart[p.id] || 0;
         const controls = qty === 0
           ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">В корзину</button>`
@@ -98,7 +211,7 @@
               <div class="icon-row"><span class="icon">${p.icon}</span><span class="tag">${p.tag}</span></div>
               <div class="title">${p.title}</div>
               <div class="desc">${p.desc}</div>
-              <div class="price">${p.price} ₽</div>
+              <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
             </div>
             ${controls}
           </div>`;
@@ -113,24 +226,59 @@
       updateCheckoutButton();
     }
 
+    function applyPromo() {
+      const input = document.getElementById("promoInput");
+      const msg = document.getElementById("promoMsg");
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        activePromo = null;
+        msg.textContent = "";
+        msg.className = "promo-msg";
+      } else if (PROMOS[code]) {
+        activePromo = code;
+        msg.textContent = `✓ Промокод ${code} применен: скидка ${PROMOS[code]}%`;
+        msg.className = "promo-msg ok";
+      } else {
+        activePromo = null;
+        msg.textContent = "Промокод не найден. Попробуйте KEY10";
+        msg.className = "promo-msg err";
+      }
+      updateCheckoutButton();
+    }
+
     function getCartSummary() {
       const items = [];
-      let total = 0;
+      let subtotal = 0;
       for (const [id, qty] of Object.entries(cart)) {
         const prod = PRODUCTS.find(p => p.id === id);
         if (prod) {
           items.push({ id: prod.id, title: prod.title, price: prod.price, qty });
-          total += prod.price * qty;
+          subtotal += prod.price * qty;
         }
       }
-      return { items, total };
+      const discountPct = activePromo ? PROMOS[activePromo] : 0;
+      const discount = Math.round(subtotal * discountPct / 100);
+      const total = subtotal - discount;
+      return { items, subtotal, discount, total, promo: activePromo };
     }
 
     function updateCheckoutButton() {
-      const { total } = getCartSummary();
+      const { subtotal, discount, total } = getCartSummary();
       const btn = document.getElementById("fallbackBtn");
-      document.getElementById("fallbackTotal").textContent = total + " ₽";
-      btn.style.display = total > 0 ? "flex" : "none";
+      const promoCard = document.getElementById("promoCard");
+      const totalEl = document.getElementById("fallbackTotal");
+
+      if (total > 0) {
+        promoCard.style.display = "block";
+        btn.style.display = "flex";
+        totalEl.innerHTML = discount > 0
+          ? `<span class="old-price">${subtotal.toLocaleString("ru-RU")} ₽</span>${total.toLocaleString("ru-RU")} ₽`
+          : `${total.toLocaleString("ru-RU")} ₽`;
+      } else {
+        promoCard.style.display = "none";
+        btn.style.display = "none";
+      }
     }
 
     function checkout() {
@@ -139,7 +287,7 @@
       if (tg) {
         tg.sendData(JSON.stringify(summary));
       } else {
-        alert("Заказ: " + JSON.stringify(summary));
+        alert("Заказ: " + JSON.stringify(summary, null, 2));
       }
     }
 
